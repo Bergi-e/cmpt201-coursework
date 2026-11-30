@@ -66,7 +66,7 @@ int main() {
     handle_error("Error opening public file");
   }
 
-  EVP_PKEY *pubkey = PEM_READ_PUBKEY(pub_key_file, NULL, NULL, NULL);
+  EVP_PKEY *pubkey = PEM_read_PUBKEY(pub_key_file, NULL, NULL, NULL);
 
   // Verify each message
   for (int i = 0; i < 3; i++) {
@@ -112,7 +112,6 @@ int verify(const char *message_path, const char *sign_path, EVP_PKEY *pubkey) {
   EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
   if (mdctx == NULL) {
     ERR_print_errors_fp(stderr);
-    ;
     return -1;
   }
 
@@ -140,5 +139,6 @@ int verify(const char *message_path, const char *sign_path, EVP_PKEY *pubkey) {
     result = -1;
   }
 
-  return -1;
+  EVP_MD_CTX_free(mdctx);
+  return result;
 }
